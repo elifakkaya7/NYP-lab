@@ -4,7 +4,7 @@ using System.Collections.Generic;
 interface IAyarlanabilir
 {
     string AyarAdi { get; }
-    bool Ayarla(int deger);
+    void Ayarla(int deger);
 }
 
 abstract class Cihaz
@@ -68,21 +68,20 @@ class Lamba : Cihaz, IAyarlanabilir
         Parlaklik = 50;
     }
 
-    public bool Ayarla(int deger)
+    public void Ayarla(int deger)
     {
         if (!AcikMi)
         {
             Console.WriteLine($"Hata: {Ad} kapali. Kapali bir lamba ayarlanamaz.");
-            return false;
+            return;
         }
         if (deger < MinParlaklik || deger > MaxParlaklik)
         {
             Console.WriteLine($"Hata: Parlaklik {MinParlaklik}-{MaxParlaklik} arasinda olmalidir. Mevcut deger (%{Parlaklik}) korundu.");
-            return false;
+            return;
         }
         Parlaklik = deger;
         Console.WriteLine($"{Ad} parlakligi %{Parlaklik} olarak ayarlandi.");
-        return true;
     }
 
     protected override string EkBilgi() => $"Parlaklik: %{Parlaklik}";
@@ -103,21 +102,20 @@ class Klima : Cihaz, IAyarlanabilir
         HedefSicaklik = 24;
     }
 
-    public bool Ayarla(int deger)
+    public void Ayarla(int deger)
     {
         if (!AcikMi)
         {
             Console.WriteLine($"Hata: {Ad} kapali. Kapali bir klima ayarlanamaz.");
-            return false;
+            return;
         }
         if (deger < MinSicaklik || deger > MaxSicaklik)
         {
             Console.WriteLine($"Hata: Sicaklik {MinSicaklik}-{MaxSicaklik} °C arasinda olmalidir. Mevcut deger ({HedefSicaklik} °C) korundu.");
-            return false;
+            return;
         }
         HedefSicaklik = deger;
         Console.WriteLine($"{Ad} hedef sicakligi {HedefSicaklik} °C olarak ayarlandi.");
-        return true;
     }
 
     protected override string EkBilgi() => $"Hedef sicaklik: {HedefSicaklik} °C";
